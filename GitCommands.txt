@@ -1,0 +1,901 @@
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments
+$ git init
+Initialized empty Git repository in C:/Users/cheepati.reddy/gitassignments/.git/
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ touch trial1.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ touch trial2.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ notepad
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ notepad trial1.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ notepad trial2.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        trial1.txt
+        trial2.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git add .
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   trial1.txt
+        new file:   trial2.txt
+
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git rm --cached trial1.txt trial2.txt
+rm 'trial1.txt'
+rm 'trial2.txt'
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git add trial2.txt && git commit -m "first commit"
+[master (root-commit) e27f728] first commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 trial2.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git add trial1.txt && git commit -m "second commit"
+[master 62d86e2] second commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 trial1.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ notepad trial1.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ notepad trial2.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ notepad hello.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   trial1.txt
+        modified:   trial2.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        hello.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git add . && git commit -m "Third commit with hello file"
+[master dac2ff5] Third commit with hello file
+ 3 files changed, 5 insertions(+), 2 deletions(-)
+ create mode 100644 hello.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git reset trial1.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git log --oneline
+dac2ff5 (HEAD -> master) Third commit with hello file
+62d86e2 second commit
+e27f728 first commit
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git reset --mixes=d HEAD~dac2ff5
+error: unknown option `mixes=d'
+usage: git reset [--mixed | --soft | --hard | --merge | --keep] [-q] [<commit>]
+   or: git reset [-q] [<tree-ish>] [--] <pathspec>...
+   or: git reset [-q] [--pathspec-from-file [--pathspec-file-nul]] [<tree-ish>]
+   or: git reset --patch [<tree-ish>] [--] [<pathspec>...]
+   or: DEPRECATED: git reset [-q] [--stdin [-z]] [<tree-ish>]
+
+    -q, --quiet           be quiet, only report errors
+    --no-refresh          skip refreshing the index after reset
+    --mixed               reset HEAD and index
+    --soft                reset only HEAD
+    --hard                reset HEAD, index and working tree
+    --merge               reset HEAD, index and working tree
+    --keep                reset HEAD but keep local changes
+    --recurse-submodules[=<reset>]
+                          control recursive updating of submodules
+    -p, --patch           select hunks interactively
+    -N, --intent-to-add   record only the fact that removed paths will be added later
+    --pathspec-from-file <file>
+                          read pathspec from file
+    --pathspec-file-nul   with --pathspec-from-file, pathspec elements are separated with NUL character
+    -z                    DEPRECATED (use --pathspec-file-nul instead): paths are separated with NUL character
+    --stdin               DEPRECATED (use --pathspec-from-file=- instead): read paths from <stdin>
+
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git reset --mixed HEAD~dac2ff5
+fatal: ambiguous argument 'HEAD~dac2ff5': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git reset --mixed HEAD~1
+Unstaged changes after reset:
+M       trial1.txt
+M       trial2.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   trial1.txt
+        modified:   trial2.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        hello.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git add trial.txt
+fatal: pathspec 'trial.txt' did not match any files
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git add trial1.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git commit -m "forth commit only trial1"
+[master eb5535b] forth commit only trial1
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   trial2.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        hello.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status -s
+ M trial2.txt
+?? hello.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git reset --mixed HEAD~1
+Unstaged changes after reset:
+M       trial1.txt
+M       trial2.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status -s
+ M trial1.txt
+ M trial2.txt
+?? hello.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git add trial1.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status -s
+M  trial1.txt
+ M trial2.txt
+?? hello.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git add hello.txt && git commit -m "fourth commit with hellow"
+[master a10b2cc] fourth commit with hellow
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+ create mode 100644 hello.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   trial2.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git restore --staged trial1.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   trial2.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git restore trial1.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   trial2.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ notepad trial1.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status -s
+ M trial1.txt
+ M trial2.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git add trial1.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   trial1.txt
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   trial2.txt
+
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status -s
+M  trial1.txt
+ M trial2.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git restore --staged trial1.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   trial1.txt
+        modified:   trial2.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git restore trial1.txt trial.txt
+error: pathspec 'trial.txt' did not match any file(s) known to git
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git restore trial1.txt trial2.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status -s
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ notepad hello.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git diff
+diff --git a/hello.txt b/hello.txt
+index 3b18e51..4907c91 100644
+--- a/hello.txt
++++ b/hello.txt
+@@ -1 +1,2 @@
+-hello world
++world
++bye bye bye
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git help diff
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git help diff
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git help diff
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git log
+commit a10b2cc56cf85f513396adb4277e2704d33974e4 (HEAD -> master)
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:20:23 2024 +0530
+
+    fourth commit with hellow
+
+commit 62d86e205b635fcd6e090a1aa3baa3881303f33a
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:03:48 2024 +0530
+
+    second commit
+
+commit e27f7281fd87d8c19801d8bd2c0ba7139c37b457
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:03:11 2024 +0530
+
+    first commit
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git diff e27f7281fd87d8c19801d8bd2c0ba7139c37b457
+diff --git a/hello.txt b/hello.txt
+new file mode 100644
+index 0000000..4907c91
+--- /dev/null
++++ b/hello.txt
+@@ -0,0 +1,2 @@
++world
++bye bye bye
+diff --git a/trial1.txt b/trial1.txt
+new file mode 100644
+index 0000000..5c0d1c6
+--- /dev/null
++++ b/trial1.txt
+@@ -0,0 +1,2 @@
++trial1
++change1
+\ No newline at end of file
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git diff e27f7281fd87d8c19801d8bd2c0ba7139c37b457e27f7281fd87d8c19801d8bd2c0ba7139c37b457
+fatal: ambiguous argument 'e27f7281fd87d8c19801d8bd2c0ba7139c37b457e27f7281fd87d8c19801d8bd2c0ba7139c37b457': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git log --oneline
+a10b2cc (HEAD -> master) fourth commit with hellow
+62d86e2 second commit
+e27f728 first commit
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git diff 62d86e2
+diff --git a/hello.txt b/hello.txt
+new file mode 100644
+index 0000000..4907c91
+--- /dev/null
++++ b/hello.txt
+@@ -0,0 +1,2 @@
++world
++bye bye bye
+diff --git a/trial1.txt b/trial1.txt
+index b5e49e7..5c0d1c6 100644
+--- a/trial1.txt
++++ b/trial1.txt
+@@ -1 +1,2 @@
+-trial1
+\ No newline at end of file
++trial1
++change1
+\ No newline at end of file
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git branch reports
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git branch
+* master
+  reports
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git checkout reports
+Switched to branch 'reports'
+M       hello.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ notepad trial1.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ notepad trial2.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ git status -s
+ M hello.txt
+ M trial1.txt
+ M trial2.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ git add trial1.txt trial2.txt && git commit -m "commit 2 files"
+[reports 8ec3b82] commit 2 files
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ git status -s
+ M hello.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ git status
+On branch reports
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   hello.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ git checkout master
+Switched to branch 'master'
+M       hello.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   hello.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ notepad trial2.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git log --online
+fatal: unrecognized argument: --online
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git log --oneline
+a10b2cc (HEAD -> master) fourth commit with hellow
+62d86e2 second commit
+e27f728 first commit
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git checkout reports
+Switched to branch 'reports'
+M       hello.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ git log --oneline
+8ec3b82 (HEAD -> reports) commit 2 files
+a10b2cc (master) fourth commit with hellow
+62d86e2 second commit
+e27f728 first commit
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ git checkout master
+Switched to branch 'master'
+M       hello.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git merge reports
+Updating a10b2cc..8ec3b82
+Fast-forward
+ trial1.txt | 4 +++-
+ trial2.txt | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git log --oneline
+8ec3b82 (HEAD -> master, reports) commit 2 files
+a10b2cc fourth commit with hellow
+62d86e2 second commit
+e27f728 first commit
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   hello.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status -s
+ M hello.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git add hello.txt && git commit -m "hello commit"
+[master 5167a87] hello commit
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status -s
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status -s
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git log
+commit 5167a87ac8c831ab7f0075a1d261d67fb5ecd3fb (HEAD -> master)
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:44:14 2024 +0530
+
+    hello commit
+
+commit 8ec3b824b6d2aaa39297c27ca730d8a78c396912 (reports)
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:36:54 2024 +0530
+
+    commit 2 files
+
+commit a10b2cc56cf85f513396adb4277e2704d33974e4
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:20:23 2024 +0530
+
+    fourth commit with hellow
+
+commit 62d86e205b635fcd6e090a1aa3baa3881303f33a
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:03:48 2024 +0530
+
+    second commit
+
+commit e27f7281fd87d8c19801d8bd2c0ba7139c37b457
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:03:11 2024 +0530
+
+    first commit
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git log --oneline
+5167a87 (HEAD -> master) hello commit
+8ec3b82 (reports) commit 2 files
+a10b2cc fourth commit with hellow
+62d86e2 second commit
+e27f728 first commit
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git merge reports
+Already up to date.
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git checkout reports
+Switched to branch 'reports'
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ notepad hello.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ git add hello.txt && git commit -m "hello from reports branch commit"
+[reports 05e45e6] hello from reports branch commit
+ 1 file changed, 1 insertion(+)
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ git log --oneline
+05e45e6 (HEAD -> reports) hello from reports branch commit
+8ec3b82 commit 2 files
+a10b2cc fourth commit with hellow
+62d86e2 second commit
+e27f728 first commit
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ git checkout master
+Switched to branch 'master'
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git log
+commit 5167a87ac8c831ab7f0075a1d261d67fb5ecd3fb (HEAD -> master)
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:44:14 2024 +0530
+
+    hello commit
+
+commit 8ec3b824b6d2aaa39297c27ca730d8a78c396912
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:36:54 2024 +0530
+
+    commit 2 files
+
+commit a10b2cc56cf85f513396adb4277e2704d33974e4
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:20:23 2024 +0530
+
+    fourth commit with hellow
+
+commit 62d86e205b635fcd6e090a1aa3baa3881303f33a
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:03:48 2024 +0530
+
+    second commit
+
+commit e27f7281fd87d8c19801d8bd2c0ba7139c37b457
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:03:11 2024 +0530
+
+    first commit
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git merge reports
+Auto-merging hello.txt
+CONFLICT (content): Merge conflict in hello.txt
+Automatic merge failed; fix conflicts and then commit the result.
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master|MERGING)
+▒gt
+bash: $'\223\302\223': command not found
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master|MERGING)
+$ git mergetool
+
+This message is displayed because 'merge.tool' is not configured.
+See 'git mergetool --tool-help' or 'git help config' for more details.
+'git mergetool' will now attempt to use one of the following tools:
+opendiff kdiff3 tkdiff xxdiff meld tortoisemerge gvimdiff diffuse diffmerge ecmerge p4merge araxis bc codecompare smerge emerge vimdiff nvimdiff
+Merging:
+hello.txt
+
+Normal merge conflict for 'hello.txt':
+  {local}: modified file
+  {remote}: modified file
+Hit return to start merge resolution tool (vimdiff):
+4 files to edit
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master|MERGING)
+$ notepad hello.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master|MERGING)
+$ git commit -m "a"
+[master ac28973] a
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$git mlog --oneline
+ac28973 (HEAD -> master) a
+05e45e6 (reports) hello from reports branch commit
+5167a87 hello commit
+8ec3b82 commit 2 files
+a10b2cc fourth commit with hellow
+62d86e2 second commit
+e27f728 first commit
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git config --list
+diff.astextplain.textconv=astextplain
+filter.lfs.clean=git-lfs clean -- %f
+filter.lfs.smudge=git-lfs smudge -- %f
+filter.lfs.process=git-lfs filter-process
+filter.lfs.required=true
+http.sslbackend=openssl
+http.sslcainfo=C:/Program Files/Git/mingw64/ssl/certs/ca-bundle.crt
+core.autocrlf=true
+core.fscache=true
+core.symlinks=false
+pull.rebase=false
+credential.helper=manager-core
+credential.https://dev.azure.com.usehttppath=true
+init.defaultbranch=master
+user.name=NithinKumarReddy
+user.email=nithinkumarreddy.c_cse2019@svce.edu.in
+core.repositoryformatversion=0
+core.filemode=false
+core.bare=false
+core.logallrefupdates=true
+core.symlinks=false
+core.ignorecase=true
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git config --global core.editor nano
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git config --list
+diff.astextplain.textconv=astextplain
+filter.lfs.clean=git-lfs clean -- %f
+filter.lfs.smudge=git-lfs smudge -- %f
+filter.lfs.process=git-lfs filter-process
+filter.lfs.required=true
+http.sslbackend=openssl
+http.sslcainfo=C:/Program Files/Git/mingw64/ssl/certs/ca-bundle.crt
+core.autocrlf=true
+core.fscache=true
+core.symlinks=false
+pull.rebase=false
+credential.helper=manager-core
+credential.https://dev.azure.com.usehttppath=true
+init.defaultbranch=master
+user.name=NithinKumarReddy
+user.email=nithinkumarreddy.c_cse2019@svce.edu.in
+core.editor=nano
+core.repositoryformatversion=0
+core.filemode=false
+core.bare=false
+core.logallrefupdates=true
+core.symlinks=false
+core.ignorecase=true
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git log
+commit ac28973906214cdfef43ae211b1dd1178f790451 (HEAD -> master)
+Merge: 5167a87 05e45e6
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:58:40 2024 +0530
+
+    a
+
+commit 05e45e665d8060c13bb5a3deceecbdc06ea7b81e (reports)
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:46:57 2024 +0530
+
+    hello from reports branch commit
+
+commit 5167a87ac8c831ab7f0075a1d261d67fb5ecd3fb
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:44:14 2024 +0530
+
+    hello commit
+
+commit 8ec3b824b6d2aaa39297c27ca730d8a78c396912
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:36:54 2024 +0530
+
+    commit 2 files
+
+commit a10b2cc56cf85f513396adb4277e2704d33974e4
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:20:23 2024 +0530
+
+    fourth commit with hellow
+
+commit 62d86e205b635fcd6e090a1aa3baa3881303f33a
+Author: NithinKumarReddy <nithinkumarreddy.c_cse2019@svce.edu.in>
+Date:   Wed Feb 28 10:03:48 2024 +0530
+
+    second commit
+
+commit e27f7281fd87d8c19801d8bd2c0ba7139c37b457
+w
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (master)
+$ git checkout reports
+Switched to branch 'reports'
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ git rebase master
+Successfully rebased and updated refs/heads/reports.
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ git log --oneline
+ac28973 (HEAD -> reports, master) a
+05e45e6 hello from reports branch commit
+5167a87 hello commit
+8ec3b82 commit 2 files
+a10b2cc fourth commit with hellow
+62d86e2 second commit
+e27f728 first commit
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ ls
+hello.txt  hello.txt.orig  trial1.txt  trial2.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ ls -a
+./  ../  .git/  hello.txt  hello.txt.orig  trial1.txt  trial2.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ dir
+hello.txt  hello.txt.orig  trial1.txt  trial2.txt
+
+cheepati.reddy@BLD8CC9331MXK MINGW64 ~/gitassignments (reports)
+$ history
+    1  ls
+    2  git config --list
+    3  git config --global user.name NithinKumarReddy
+    4  git config --global user.email nithinkumarreddy.c_cse2019@svce.edu.in
+    5  git config --list
+    6  git init
+    7  notepad
+    8  ls
+    9  ls
+   10  cat>demo2.txt
+   11  cat demo2.txt
+   12  git config --list
+   13  git config --list
+   14  git status
+   15  git add .
+   16  git status
+   17  git commit
+   18  notepad trial.txt
+   19  clear
+   20  notepad trial1.txt
+   21  notepad trial2.txt
+   22  git add .
+   23  git status
+   24  git init
+   25  git status
+   26  git add .
+   27  git status
+   28  git restore trial1.txt
+   29  git restore trial2.txt
+   30  git status
+   31  git restore --staged trial1.txt
+   32  git status
+   33  git init
+   34  notepad trial1.txt
+   35  notepad trial2.txt
+   36  git status
+   37  git add .
+   38  git status
+   39  git restore --staged trial1.txt
+   40  git rm --cached trial.txt
+   41  git rm --cached trial1.txt
+   42  git status
+   43  git commit -m "trial2 first commit"
+   44  git status
+   45  notepad trial1.txt
+   46  notepad trial2.txt
+   47  notepad hello.txt
+   48  git add .
+   49  git status
+   50  clear
+   51  git init
+   52  notepad trial1.txt
+   53  notepad trial2.txt
+   54  git status
+   55  git add .
+   56  git status
+   57  git restore text1.txt
+   58  git restore text1.txt
+   59  git restore trial1.txt
+   60  git restore --staged trial1.txt
+   61  git status
+   62  git restore --staged trial1.txt
+   63  git status
+   64  git restore trial1.txt
+   65  git status
+   66  git restore --staged trial1.txt
+   67  git restore --staged trial1.txt
+   68  git status
+   69  notepad trial2.txtclear
+   70  clear
+   71  git init
+   72  notepad trial1.txt
+   73  notepad trial2.txt
